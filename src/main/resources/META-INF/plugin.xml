@@ -6,22 +6,33 @@
     <vendor>ericlps</vendor>
 
     <description><![CDATA[
-    Icons for Java and Spring projects, inspired by the Catppuccin palette.<br><br>
+    Icons for Java, Kotlin and Spring projects, inspired by the Catppuccin palette.<br><br>
     <b>Classes</b>: a mascot shows what the class <i>is</i> (class, interface, record, enum,
     annotation or exception), holding a badge that shows its <i>layer</i>, based on the name suffix:
     Repository, Service, Controller, DTO, Entity/Model, Config/Configuration and Test.<br><br>
+    <b>Kotlin</b>: Kodee shows class, data class, sealed class, object, interface, enum, annotation and
+    exception with the same layer badges, plus .kt and .kts files.<br><br>
     <b>Folders</b>: outlined folders with layer badges (src, resources, controller, service,
     repository, dto, entity, config, test, exception and more).<br><br>
     <b>Files</b>: Gradle, Maven, Spring configuration, Docker, YAML, SQL, .env, JSON, XML,
     .properties, .iml, .jar/.war, LICENSE, Markdown, .txt/.log, .bat/.cmd and .gitignore.<br><br>
-    Every icon has light and dark theme versions.
+    Every icon has light and dark theme versions.<br><br>
+    Kodee by JetBrains s.r.o. is licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; the icons are modified versions.
+    This plugin is not affiliated with JetBrains or the Kotlin Foundation.
     ]]></description>
 
     <depends>com.intellij.java</depends>
+    <depends optional="true" config-file="kotlin-support.xml">org.jetbrains.kotlin</depends>
 
     <extensions defaultExtensionNs="com.intellij">
         <!--        Definir a implementaçao, onde o plugin vai encontrar nossos icones. -->
-        <iconProvider implementation="org.ericlps.LayerIconProvider" order="first"/>
+        <iconProvider id="layerIcons" implementation="org.ericlps.LayerIconProvider" order="first"/>
+    </extensions>
+
+    <!-- Precisa ficar neste arquivo: a IDE verifica o suporte a K2 antes de carregar o kotlin-support.xml. -->
+    <extensions defaultExtensionNs="org.jetbrains.kotlin">
+        <supportsKotlinPluginMode supportsK1="true" supportsK2="true"/>
     </extensions>
 
 </idea-plugin>

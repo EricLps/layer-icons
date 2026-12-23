@@ -12,6 +12,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import javax.swing.*;
+import java.util.Locale;
 import java.util.Map;
 
 public class LayerIconProvider extends IconProvider {
@@ -216,7 +217,11 @@ public class LayerIconProvider extends IconProvider {
 
         }
 
-        String nome = psiClass.getName();
+        return comSelo(base, psiClass.getName());
+    }
+
+    /** Compartilhado com o KotlinLayerIconProvider, para as duas linguagens usarem os mesmos selos. */
+    static Icon comSelo(Icon base, @Nullable String nome) {
         if (nome == null) {
             return base;
         }
@@ -230,7 +235,7 @@ public class LayerIconProvider extends IconProvider {
 
 
     private @Nullable Icon iconeDePasta(PsiDirectory pasta) {
-        Icon selo = SELO_POR_PASTA.get(pasta.getName().toLowerCase());
+        Icon selo = SELO_POR_PASTA.get(pasta.getName().toLowerCase(Locale.ROOT));
         if (selo == null) {
             return FOLDER_ICON;
         }
@@ -238,7 +243,11 @@ public class LayerIconProvider extends IconProvider {
     }
 
     private @Nullable Icon iconeDeArquivo(PsiFile arquivo) {
-        String nome = arquivo.getName().toLowerCase();
+        return iconePorNomeDeArquivo(arquivo.getName());
+    }
+
+    static @Nullable Icon iconePorNomeDeArquivo(String nomeDoArquivo) {
+        String nome = nomeDoArquivo.toLowerCase(Locale.ROOT);
 
         Icon icone = ICONE_POR_ARQUIVO.get(nome);
         if (icone != null) {
@@ -260,7 +269,7 @@ public class LayerIconProvider extends IconProvider {
         return ICONE_POR_EXTENSAO.get(nome.substring(ponto + 1));
     }
 
-    private boolean ehConfiguracaoDoSpring(String nome) {
+    private static boolean ehConfiguracaoDoSpring(String nome) {
         boolean prefixo = nome.startsWith("application") || nome.startsWith("bootstrap");
         boolean extensao = nome.endsWith(".properties") || nome.endsWith(".yml") || nome.endsWith(".yaml");
         return prefixo && extensao;

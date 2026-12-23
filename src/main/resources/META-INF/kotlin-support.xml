@@ -1,0 +1,8 @@
+<idea-plugin>
+    <!-- Carregado somente quando o plugin do Kotlin está ativo. -->
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Antes do provider de Java, que também reconheceria as light classes do Kotlin. -->
+        <iconProvider id="layerIconsKotlin" implementation="org.ericlps.KotlinLayerIconProvider"
+                      order="first, before layerIcons"/>
+    </extensions>
+</idea-plugin>

@@ -4,7 +4,7 @@
 [![Downloads](https://img.shields.io/jetbrains/plugin/d/35847?cacheSeconds=300)](https://plugins.jetbrains.com/plugin/35847-layer-icons)
 [![Rating](https://img.shields.io/jetbrains/plugin/r/stars/35847?cacheSeconds=300)](https://plugins.jetbrains.com/plugin/35847-layer-icons)
 
-Plugin de ícones para o IntelliJ IDEA, pensado para projetos Java e Spring, no estilo da paleta [Catppuccin](https://catppuccin.com).
+Plugin de ícones para o IntelliJ IDEA, pensado para projetos Java, Kotlin e Spring, no estilo da paleta [Catppuccin](https://catppuccin.com).
 
 Cada classe ganha um mascote que mostra **o que ela é** (class, interface, record, enum, anotação ou exception) segurando um selo que mostra **qual camada ela representa** (repository, service, controller, DTO, entity, config ou test). Pastas e arquivos comuns de projeto também ganham ícones próprios.
 
@@ -18,6 +18,11 @@ Cada classe ganha um mascote que mostra **o que ela é** (class, interface, reco
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/gallery-dark.png">
   <img alt="Galeria de ícones do Layer Icons" src="docs/images/gallery-light.png" width="900">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/gallery-kotlin-dark.png">
+  <img alt="Galeria de ícones para Kotlin" src="docs/images/gallery-kotlin-light.png" width="900">
 </picture>
 
 ## Como os ícones são escolhidos
@@ -49,6 +54,27 @@ O ícone de uma classe é montado em duas camadas:
 | Check | `Test` |
 
 Exemplos: `UsuarioRepository` (interface) vira o Duke em contorno segurando o banco de dados; `UsuarioDTO` (record) vira o Duke no cubo de gelo segurando o envelope.
+
+### Classes Kotlin
+
+Em Kotlin o mascote é o **Kodee**, com os mesmos selos por sufixo. As regras são testadas nesta ordem:
+
+| Base | Quando aparece |
+|---|---|
+| Dois Kodees | `enum class` |
+| Kodee na etiqueta | `annotation class` |
+| Kodee em contorno | `interface`, `sealed interface` e `fun interface` |
+| Kodee caindo | exceções (veja abaixo) |
+| Kodee na moeda | `object`, `data object` e `companion object` (instância única) |
+| Kodee no cubo de gelo | `data class` |
+| Kodee com cadeado | `sealed class` |
+| Kodee roxo | as demais classes |
+| Kodee na folha | `.kt` com funções, várias declarações ou nome diferente do da classe |
+| Kodee na folha com terminal | `.kts` (os scripts `build` e `settings` do Gradle continuam com o elefante) |
+
+As exceções em Kotlin são reconhecidas pelo nome, sem resolver a hierarquia: a superclasse termina em `Exception` (ou é `Throwable`, `Error`, `AssertionError` ou `NotImplementedError`), ou a própria classe termina em `Exception` e estende outra classe.
+
+O suporte a Kotlin é opcional: sem o plugin do Kotlin ativo, o restante continua funcionando.
 
 ### Pastas
 
@@ -114,14 +140,17 @@ Ou use a configuração **Run IDE with Plugin** já incluída no projeto.
 
 ```
 src/main
-├── java/org/ericlps/LayerIconProvider.java   Lógica de escolha dos ícones
+├── java/org/ericlps/LayerIconProvider.java   Lógica de escolha dos ícones (Java, pastas e arquivos)
+├── kotlin/org/ericlps/KotlinLayerIconProvider.kt   Lógica de escolha dos ícones de Kotlin
 └── resources
     ├── META-INF/plugin.xml                   Registro do plugin
+    ├── META-INF/kotlin-support.xml           Registro opcional do suporte a Kotlin
     └── icons/                                Ícones em SVG (nome.svg e nome_dark.svg)
 ```
 
 ## Créditos
 
 - O mascote das classes é inspirado no **Duke**, mascote do Java.
+- O mascote das classes Kotlin é o **Kodee**: [Kodee](https://kotlinfoundation.org/guidelines/) by JetBrains s.r.o. is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Os ícones `kotlin-*.svg` são versões modificadas do original e seguem essa licença. Este projeto não é afiliado à JetBrains nem à Kotlin Foundation.
 - Os ícones do Gradle, do Maven, do Spring e do Docker são inspirados nos logos dessas ferramentas, que são marcas de seus respectivos donos.
 - Cores da paleta [Catppuccin](https://github.com/catppuccin/catppuccin) (licença MIT).
